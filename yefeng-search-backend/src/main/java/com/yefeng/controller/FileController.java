@@ -8,8 +8,10 @@ import com.yefeng.constant.FileConstant;
 import com.yefeng.exception.BusinessException;
 import com.yefeng.manager.CosManager;
 import com.yefeng.model.dto.file.UploadFileRequest;
+import com.yefeng.model.entity.BankInfo;
 import com.yefeng.model.entity.User;
 import com.yefeng.model.enums.FileUploadBizEnum;
+import com.yefeng.service.FileService;
 import com.yefeng.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -23,12 +25,11 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * 文件接口
  *
- * @author <a href="https://github.com/liyupi">程序员鱼皮</a>
- * @from <a href="https://yupi.icu">编程导航知识星球</a>
  */
 @RestController
 @RequestMapping("/file")
@@ -40,6 +41,9 @@ public class FileController {
 
     @Resource
     private CosManager cosManager;
+
+    @Resource
+    private FileService fileService;
 
     /**
      * 文件上传
@@ -83,6 +87,12 @@ public class FileController {
                 }
             }
         }
+    }
+
+    @PostMapping("/excel")
+    public BaseResponse<List<BankInfo>> uploadExcel(@RequestPart("file") MultipartFile file) {
+        List<BankInfo> bankInfos = fileService.uploadExcel(file);
+        return ResultUtils.success(bankInfos);
     }
 
     /**
