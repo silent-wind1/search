@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local CDC output containing source records
+/flink-cdc/src/main/java/com/yefeng/data.json
