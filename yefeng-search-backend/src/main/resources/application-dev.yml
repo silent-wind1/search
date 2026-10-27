@@ -1,0 +1,35 @@
+server:
+  port: 8120
+  servlet:
+    context-path: /api
+
+spring:
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/my_db}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  # Redis 配置
+  redis:
+    database: 1
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    timeout: 5000
+    password: ${REDIS_PASSWORD:}
+  # Elasticsearch 配置
+  elasticsearch:
+    uris: ${ELASTICSEARCH_URIS:http://localhost:9200}
+    connection-timeout: 5s
+    socket-timeout: 30s
+
+knife4j:
+  enable: true
+  openapi:
+    title: "接口文档"
+    version: 1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - com.yefeng.controller
