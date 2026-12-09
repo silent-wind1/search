@@ -85,6 +85,14 @@
 
     </dependencyManagement>
 
+    <dependencies>
+        <!-- AMQP依赖，所有子模块继承 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+    </dependencies>
+
     <build>
         <plugins>
             <plugin>
