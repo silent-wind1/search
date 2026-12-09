@@ -24,6 +24,7 @@ spring:
     import:
       - nacos:order-service.yaml
       - nacos:common.yaml
+      - nacos:rabbitmq.yaml
 
     loadbalancer:
       nacos: # 集成nacos的负载均衡算法

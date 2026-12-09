@@ -1,6 +1,7 @@
 package com.yefeng.order.mapper;
 
 import com.yefeng.model.entity.Order;
+import com.yefeng.model.vo.OrderVO;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -15,4 +16,6 @@ public interface OrderMapper {
     public abstract List<Long> findAllOrderIds() ;
 
     int addOrder(Order order);
+
+    List<OrderVO> queryOrderByOrderId(Long userId);
 }

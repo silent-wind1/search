@@ -2,12 +2,15 @@ package com.yefeng.order.controller;
 
 import com.yefeng.common.config.UserThreadLocal;
 import com.yefeng.model.entity.Order;
+import com.yefeng.model.vo.OrderVO;
 import com.yefeng.order.service.OrderService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Slf4j
 @RestController
@@ -39,6 +42,11 @@ public class OrderController {
             return "success";
         }
         return "fail";
+    }
+
+    @GetMapping(value = "/queryOrderByOrderId/{userId}")
+    public List<OrderVO> queryOrderByOrderId(@PathVariable Long userId) {
+        return orderService.queryOrderByOrderId(userId);
     }
 
 }

@@ -17,6 +17,11 @@
         SELECT id FROM tb_order
     </select>
 
+    <select id="queryOrderByOrderId" resultType="com.yefeng.model.vo.OrderVO">
+      SELECT <include refid="base_field"></include> FROM tb_order WHERE user_id = #{userId}
+    </select>
+
+
     <insert id="addOrder" parameterType="com.yefeng.model.entity.Order">
         insert into tb_order(id, user_id, name, price, num)
         values(#{id}, #{userId}, #{name}, #{price}, #{num})
