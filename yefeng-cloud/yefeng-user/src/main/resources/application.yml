@@ -13,6 +13,7 @@ spring:
   config:
     import:
       - nacos:order-service.yaml
+      - nacos:rabbitmq.yaml
 
   cloud:
     nacos:
